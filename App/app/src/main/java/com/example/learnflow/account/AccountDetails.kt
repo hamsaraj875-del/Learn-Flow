@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -44,11 +45,17 @@ class AccountDetails : AppCompatActivity() {
         val layoutEditProfile = findViewById<LinearLayout>(R.id.layoutEditProfile)
         val layoutChangePassword = findViewById<LinearLayout>(R.id.layoutChangePassword)
         val etEditName = findViewById<EditText>(R.id.etEditName)
+        val btnBack = findViewById<TextView>(R.id.btnBack);
         val etNewPassword = findViewById<EditText>(R.id.etNewPassword)
         val etConfirmPassword = findViewById<EditText>(R.id.etConfirmPassword)
         val btnUpdateProfile = findViewById<Button>(R.id.btnUpdateProfile)
         val btnUpdatePassword = findViewById<Button>(R.id.btnUpdatePassword)
         val rowLogout = findViewById<LinearLayout>(R.id.rowLogout);
+
+
+        btnBack.setOnClickListener{
+            finish();
+        }
 
         rowEditProfile.setOnClickListener {
             layoutChangePassword.visibility = View.GONE

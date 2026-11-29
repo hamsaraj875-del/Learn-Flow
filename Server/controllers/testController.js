@@ -33,7 +33,7 @@ exports.createMcqTest = async(req,res,next)=>{
     }
 }
  
-exports.createQuestionTest = async(req,res,next)=>{
+exports.createWrittenTest = async(req,res,next)=>{
     console.log("=== create question test without document ===");
     const {userId,topic,questionCount} = req.body;
 
@@ -60,7 +60,7 @@ exports.createQuestionTest = async(req,res,next)=>{
         }
     }catch(err){
         console.log(err);
-        return res.status.json({
+        return res.status(500).json({
             success:false,
             testId:"",
             questionList:[],

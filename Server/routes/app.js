@@ -112,7 +112,7 @@ app.use("/user",loginRouter);
 //main routes handling
 
 app.post("/test/mcq",testController.createMcqTest);
-app.post("/test/question",testController.createQuestionTest);
+app.post("/test/question",testController.createWrittenTest);
 app.post("/test/question/result",testController.questionTestResult);
 app.post("/test/written/document",upload.single("pdf"),testController.createWrittenDocumentTest);
 app.post("/test/mcq/result",testController.testResultUpdate);
