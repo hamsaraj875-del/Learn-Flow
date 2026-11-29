@@ -349,3 +349,113 @@ exports.login = async (req, res, next) => {
         });
     }
 };
+
+
+exports.changeName = async (req, res, next) => {
+    console.log("=== name change ===");
+    const data = req.body;
+    try {
+        if (!req.session.isLoggedIn || !req.session.userId) {
+            return res.status(401).json({
+                success: false,
+                mes: "Please login first"
+            });
+        }
+        if (data.userId !== req.session.userId) {
+            return res.status(403).json({
+                success: false,
+                mes: "Unauthorised user access"
+            });
+        }
+        const response = await database.findOneAndUpdate({ _id: req.session.userId }, { $set: { name: data.change } },{ returnDocument: "after" } );
+        if (response) {
+            console.log("Name successfully updated");
+            return res.status(200).json({
+                success: true,
+                mes: "Updated successfully"
+            });
+        }
+        console.log("User not found");
+        return res.status(404).json({
+            success: false,
+            mes: "No user found"
+        });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            success: false,
+            mes: "Internal server error"
+        });
+    }
+};
+
+
+exports.changePassword = async (req, res, next) => {
+    console.log("=== password change ===");
+    try {
+        const { change:newPassword } = req.body;
+        if (!req.session.isLoggedIn || !req.session.userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Please login first"
+            });
+        }
+        if (!newPassword || newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must contain at least 8 characters"
+            });
+        }
+
+        if (!/[A-Z]/.test(newPassword) ||
+            !/[a-z]/.test(newPassword) ||
+            !/[0-9]/.test(newPassword) ||
+            !/[^A-Za-z0-9]/.test(newPassword)) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must contain uppercase, lowercase, number and special character"
+            });
+        }
+        const user = await database.findById(req.session.userId);
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+        const hashedPassword = await bcrypt.hash(newPassword, 12);
+        user.password = hashedPassword;
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Password changed successfully"
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+exports.logout = (req, res) => {
+    console.log("=== logout call ===");
+    req.session.destroy((err) => {
+
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                message: "Logout failed"
+            });
+        }
+
+        res.clearCookie("connect.sid", {
+            path: "/"
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Logged out successfully"
+        });
+    });
+};

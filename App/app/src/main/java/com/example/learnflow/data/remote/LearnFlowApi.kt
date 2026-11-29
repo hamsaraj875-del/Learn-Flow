@@ -3,6 +3,7 @@ package com.example.learnflow.data.remote
 import com.example.learnflow.data.model.ChatHistoryList
 import com.example.learnflow.data.model.ChatRequest
 import com.example.learnflow.data.model.ChatResponse
+import com.example.learnflow.data.model.EditProfile
 import com.example.learnflow.data.model.HistoryCheckup
 import com.example.learnflow.data.model.LoginRequest
 import com.example.learnflow.data.model.MessageHistoryRequest
@@ -86,6 +87,21 @@ interface LearnFlowApi {
     suspend fun userAnalysis(
         @Body request:Request
     ): UserAnalysis
+
+    @POST("user/logout")
+    suspend fun logout(
+        @Body request:Request
+    ):Response;
+
+    @POST("user/change/name")
+    suspend fun changeName(
+        @Body request:EditProfile
+    ):Response;
+
+    @POST("user/change/password")
+    suspend fun changePassword(
+        @Body request:EditProfile
+    ):Response;
 
     @POST("user/loggedIn")
     suspend fun userIsLoggedIn(): userData

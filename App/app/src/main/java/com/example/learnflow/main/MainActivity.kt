@@ -114,6 +114,7 @@ class MainActivity : AppCompatActivity() {
             var intent = Intent(this@MainActivity, AccountDetails::class.java);
             intent.putExtra("name",userName);
             intent.putExtra("email",userEmail);
+            intent.putExtra("userId",userId);
             startActivity(intent);
         }
         btn.setOnClickListener {

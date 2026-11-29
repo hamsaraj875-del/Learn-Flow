@@ -17,6 +17,7 @@
         android:paddingTop="24dp"
         android:paddingBottom="12dp">
 
+        <!-- Header -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="52dp">
@@ -52,6 +53,7 @@
 
         </RelativeLayout>
 
+        <!-- Avatar -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="245dp"
@@ -68,6 +70,7 @@
 
         </FrameLayout>
 
+        <!-- Greeting -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -95,6 +98,7 @@
             android:layout_marginBottom="36dp"
             android:background="@drawable/bg_orange_line" />
 
+        <!-- Account Information Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -105,6 +109,7 @@
             android:paddingTop="12dp"
             android:paddingBottom="12dp">
 
+            <!-- Name -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
@@ -149,6 +154,7 @@
                 android:layout_height="1dp"
                 android:background="#292B35" />
 
+            <!-- Email -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="76dp"
@@ -192,10 +198,9 @@
                 android:layout_height="1dp"
                 android:background="#292B35" />
 
-
-
         </LinearLayout>
 
+        <!-- Edit Profile Row -->
         <LinearLayout
             android:id="@+id/rowEditProfile"
             android:layout_width="match_parent"
@@ -225,12 +230,56 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="›"
+                android:text="⌄"
                 android:textColor="#FFFFFF"
-                android:textSize="32sp" />
+                android:textSize="26sp" />
 
         </LinearLayout>
 
+        <!-- Edit Profile Dropdown -->
+        <LinearLayout
+            android:id="@+id/layoutEditProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_account_row"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Update your name"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/etEditName"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@drawable/bg_details_card"
+                android:hint="Enter new name"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#A8AAB5"
+                android:inputType="textPersonName" />
+
+            <Button
+                android:id="@+id/btnUpdateProfile"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#FF941F"
+                android:text="Update Profile"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+        <!-- Change Password Row -->
         <LinearLayout
             android:id="@+id/rowChangePassword"
             android:layout_width="match_parent"
@@ -260,12 +309,69 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="›"
+                android:text="⌄"
                 android:textColor="#FFFFFF"
-                android:textSize="32sp" />
+                android:textSize="26sp" />
 
         </LinearLayout>
 
+        <!-- Change Password Dropdown -->
+        <LinearLayout
+            android:id="@+id/layoutChangePassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_account_row"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Set a new password"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <EditText
+                android:id="@+id/etNewPassword"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="@drawable/bg_details_card"
+                android:hint="New Password"
+                android:inputType="textPassword"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#A8AAB5" />
+
+            <EditText
+                android:id="@+id/etConfirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_details_card"
+                android:hint="Confirm Password"
+                android:inputType="textPassword"
+                android:padding="12dp"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#A8AAB5" />
+
+            <Button
+                android:id="@+id/btnUpdatePassword"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#FF941F"
+                android:text="Change Password"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+        <!-- Notifications -->
         <LinearLayout
             android:id="@+id/rowNotifications"
             android:layout_width="match_parent"
@@ -301,6 +407,7 @@
 
         </LinearLayout>
 
+        <!-- Logout -->
         <LinearLayout
             android:id="@+id/rowLogout"
             android:layout_width="match_parent"
@@ -336,6 +443,7 @@
 
         </LinearLayout>
 
+        <!-- Footer -->
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="105dp"
@@ -369,4 +477,5 @@
             android:textSize="12sp" />
 
     </LinearLayout>
+
 </ScrollView>
