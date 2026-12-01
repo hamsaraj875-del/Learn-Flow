@@ -86,14 +86,12 @@ exports.userAnalysis = async (req, res, next) => {
                 break;
             }
         }
-        const testData = await mcqTest.find({
-            userId: userId
-        });
+        const testData = await mcqTest.find({ userId: userId });
         let totalCorrect = 0;
         let totalQuestions = 0;
         for (const test of testData) {
             totalCorrect += Number(test.correct) || 0;
-            totalQuestions += Number(test.totalQuestion) || 0;
+            totalQuestions += test.questions ? test.questions.length : 0;
         }
         const accuracy = totalQuestions > 0? Math.round((totalCorrect / totalQuestions) * 100) : 0;
         return res.status(200).json({

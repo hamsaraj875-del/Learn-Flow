@@ -262,7 +262,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Overall Performance"
+                        android:text="Study Session Trends"
                         android:textColor="@color/white"
                         android:textSize="18sp"
                         android:textStyle="bold" />
