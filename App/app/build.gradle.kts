@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -38,6 +39,10 @@ dependencies {
     implementation("com.atlassian.commonmark:commonmark-ext-gfm-tables:0.13.0")
     implementation("com.atlassian.commonmark:commonmark-ext-gfm-strikethrough:0.13.0")
     implementation("com.atlassian.commonmark:commonmark-ext-autolink:0.13.0")
+    ksp(libs.androidx.room3.compiler)
+    implementation(libs.androidx.room3.common)
+    implementation(libs.androidx.room3.runtime)
+    implementation(libs.identity)
     implementation("org.jsoup:jsoup:1.17.2")
     implementation("androidx.webkit:webkit:1.9.0")
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")

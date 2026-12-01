@@ -18,6 +18,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.learnflow.documents.Document
 import com.example.learnflow.focus.AppBlockerActivity
 import com.example.learnflow.chat.ChatTopic
 import com.example.learnflow.signup.Promo
@@ -96,6 +97,7 @@ class MainActivity : AppCompatActivity() {
         txtConsistancy = findViewById(R.id.txtConsistancy);
         var focus = findViewById<LinearLayout>(R.id.navFocus)
         var session = findViewById<LinearLayout>(R.id.navSession);
+        var document = findViewById<LinearLayout>(R.id.navDocuments);
         performanceChart = findViewById(R.id.performanceChart)
         btnTakeTest = findViewById(R.id.btnTakeTest);
 
@@ -134,6 +136,14 @@ class MainActivity : AppCompatActivity() {
             }
             var intent = Intent(this@MainActivity, TestCreator::class.java);
             intent.putExtra("userId",userId);
+            startActivity(intent);
+        }
+        document.setOnClickListener{
+            if(userId.isEmpty()){
+                Toast.makeText(this@MainActivity,"please wait we are setting up", Toast.LENGTH_SHORT).show();
+                return@setOnClickListener;
+            }
+            var intent = Intent(this@MainActivity, Document::class.java);
             startActivity(intent);
         }
         session.setOnClickListener{
