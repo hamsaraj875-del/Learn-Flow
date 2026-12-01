@@ -37,7 +37,6 @@ exports.userAnalysis = async (req, res, next) => {
         const completedDates = new Set(
             completedSessions.map(session => {
                 const date = new Date(session.startTime);
-
                 return [
                     date.getFullYear(),
                     String(date.getMonth() + 1).padStart(2, "0"),
@@ -93,13 +92,10 @@ exports.userAnalysis = async (req, res, next) => {
         let totalCorrect = 0;
         let totalQuestions = 0;
         for (const test of testData) {
-            const questionCount = Number(test.totalQuestion);
-            if (questionCount > 0) {
-                totalCorrect += Number(test.correct) || 0;
-                totalQuestions += questionCount;
-            }
+            totalCorrect += Number(test.correct) || 0;
+            totalQuestions += Number(test.totalQuestion) || 0;
         }
-        const accuracy = totalQuestions > 0? Math.round((totalCorrect / totalQuestions) * 100): 0;
+        const accuracy = totalQuestions > 0? Math.round((totalCorrect / totalQuestions) * 100) : 0;
         return res.status(200).json({
             success: true,
             analysis: {
