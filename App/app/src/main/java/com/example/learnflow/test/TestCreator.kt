@@ -24,6 +24,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import android.util.Log
+import com.example.learnflow.documents.DocumentStorageManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class TestCreator : AppCompatActivity() {
 
@@ -38,6 +41,7 @@ class TestCreator : AppCompatActivity() {
     private var selectedDocumentUri: Uri? = null
     private lateinit var txtCreateTest:TextView;
     private lateinit var progressCreateTest : ProgressBar;
+    private lateinit var documentStorage: DocumentStorageManager
 
     private val documentPicker =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -61,7 +65,7 @@ class TestCreator : AppCompatActivity() {
         btnCreateTest = findViewById(R.id.btnCreateTest)
         txtCreateTest = findViewById(R.id.txtCreateTest);
         progressCreateTest = findViewById(R.id.progressCreateTest);
-
+        documentStorage = DocumentStorageManager(this)
 
         userId = intent.getStringExtra("userId").toString();
 
@@ -202,6 +206,7 @@ class TestCreator : AppCompatActivity() {
                             )
 
                             if (response.success) {
+                                saveSelectedPdfToDocuments();
                                 var intent = Intent(this@TestCreator, McqTest::class.java);
                                 intent.putExtra("questionList", ArrayList(response.questionList));
                                 intent.putExtra("testId", response.testId);
@@ -232,6 +237,7 @@ class TestCreator : AppCompatActivity() {
                                 userIdBody
                             )
                             if (response.success) {
+                                saveSelectedPdfToDocuments();
                                 var intent = Intent(this@TestCreator, WrittenTest::class.java);
                                 intent.putExtra("questionList", ArrayList(response.questionList));
                                 intent.putExtra("testId", response.testId);
@@ -246,6 +252,32 @@ class TestCreator : AppCompatActivity() {
                     }
                 }
             }
+        }
+    }
+
+    private suspend fun saveSelectedPdfToDocuments() {
+        val uri = selectedDocumentUri ?: return
+
+        try {
+            withContext(Dispatchers.IO) {
+                documentStorage.savePdfFromUri(
+                    uri,
+                    DocumentStorageManager.TEST
+                )
+            }
+
+            Toast.makeText(
+                this@TestCreator,
+                "PDF saved in Documents",
+                Toast.LENGTH_SHORT
+            ).show()
+
+        } catch (e: Exception) {
+            Toast.makeText(
+                this@TestCreator,
+                "Test created, but PDF could not be saved locally",
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 

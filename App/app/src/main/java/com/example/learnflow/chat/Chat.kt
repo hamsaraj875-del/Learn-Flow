@@ -34,7 +34,10 @@ import com.example.learnflow.data.model.Message
 import com.example.learnflow.data.model.MessageHistoryRequest
 import com.example.learnflow.data.remote.RetrofitClient
 import com.example.learnflow.data.repository.ChatRepository
+import com.example.learnflow.documents.DocumentStorageManager
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -60,6 +63,7 @@ class Chat : AppCompatActivity() {
 
     private var selectedPdfUri: Uri? = null
     private val chatList = mutableListOf<ChatHistory>()
+    private lateinit var documentStorage: DocumentStorageManager
 
     private val messages = mutableListOf<Message>()
 
@@ -99,7 +103,7 @@ class Chat : AppCompatActivity() {
 
 
         messageLoader.visibility = View.GONE;
-
+        documentStorage = DocumentStorageManager(this)
         messageRecyclerView = findViewById(R.id.messageRecyclerView)
         messageAdapter = MessageAdapter(messages)
         messageRecyclerView.layoutManager = LinearLayoutManager(this)
@@ -216,6 +220,22 @@ class Chat : AppCompatActivity() {
                             questionBody,
                             conversationId,
                         )
+                        try {
+                            selectedPdfUri?.let { uri ->
+                                withContext(Dispatchers.IO) {
+                                    documentStorage.savePdfFromUri(
+                                        uri,
+                                        DocumentStorageManager.CHAT
+                                    )
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Toast.makeText(
+                                this@Chat,
+                                "PDF uploaded, but could not save it locally",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
                         messages.add(Message(false, response.response))
                         messageAdapter.notifyItemInserted(messages.lastIndex)
                         scrollToBottom()
