@@ -23,29 +23,34 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="26dp"
-            android:paddingEnd="26dp"
-            android:paddingTop="32dp"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="40dp"
             android:paddingBottom="28dp">
 
+            <!-- Brand -->
             <TextView
                 android:id="@+id/tvBrand"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="LearnFlow"
-                android:textColor="#FFFFFF"
-                android:textSize="23sp"
+                android:textColor="#65D6A3"
+                android:textSize="18sp"
                 android:textStyle="bold"
-                android:letterSpacing="-0.02"
+                android:letterSpacing="0.12"
+                android:textAllCaps="true"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Logo -->
             <ImageView
                 android:id="@+id/imgLogo"
-                android:layout_width="66dp"
-                android:layout_height="66dp"
-                android:layout_marginTop="18dp"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_logo"
+                android:padding="18dp"
                 android:src="@drawable/icon"
                 android:scaleType="fitCenter"
                 android:contentDescription="LearnFlow logo"
@@ -53,26 +58,28 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Heading -->
             <TextView
                 android:id="@+id/tvHeading"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="28dp"
                 android:gravity="center"
                 android:text="Create your account"
                 android:textColor="#F8FAFC"
-                android:textSize="29sp"
+                android:textSize="30sp"
                 android:textStyle="bold"
                 android:letterSpacing="-0.02"
                 app:layout_constraintTop_toBottomOf="@id/imgLogo"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Subtitle -->
             <TextView
                 android:id="@+id/tvSubtitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="9dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
                 android:text="Start your learning journey today.\nIt only takes a minute to get set up."
@@ -82,11 +89,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Name Label -->
             <TextView
                 android:id="@+id/tvNameLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="32dp"
                 android:layout_marginStart="4dp"
                 android:text="Full name"
                 android:textColor="#D1D9E6"
@@ -96,11 +104,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Name Input -->
             <EditText
                 android:id="@+id/etName"
                 android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginTop="9dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input"
                 android:gravity="center_vertical|start"
                 android:hint="Enter your full name"
@@ -108,6 +117,9 @@
                 android:imeOptions="actionNext"
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:maxLines="1"
                 android:singleLine="true"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#78849A"
@@ -117,11 +129,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Email Label -->
             <TextView
                 android:id="@+id/tvEmailLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="19dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginStart="4dp"
                 android:text="Email address"
                 android:textColor="#D1D9E6"
@@ -131,11 +144,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Email Input -->
             <EditText
                 android:id="@+id/etEmail"
                 android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginTop="9dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input"
                 android:gravity="center_vertical|start"
                 android:hint="you@example.com"
@@ -143,6 +157,9 @@
                 android:imeOptions="actionNext"
                 android:paddingStart="18dp"
                 android:paddingEnd="18dp"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:maxLines="1"
                 android:singleLine="true"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#78849A"
@@ -152,11 +169,12 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Password Label -->
             <TextView
                 android:id="@+id/tvPasswordLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="19dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginStart="4dp"
                 android:text="Password"
                 android:textColor="#D1D9E6"
@@ -166,12 +184,15 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
+            <!-- Password Input -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/passwordLayout"
                 android:layout_width="0dp"
-                android:layout_height="58dp"
-                android:layout_marginTop="9dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input"
                 app:boxBackgroundMode="none"
+                app:hintEnabled="false"
                 app:endIconMode="password_toggle"
                 app:endIconTint="#A8F0CE"
                 app:layout_constraintTop_toBottomOf="@id/tvPasswordLabel"
@@ -181,14 +202,17 @@
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@drawable/bg_input"
+                    android:layout_height="56dp"
+                    android:background="@null"
                     android:gravity="center_vertical|start"
                     android:hint="Create a password"
                     android:inputType="textPassword"
                     android:imeOptions="actionDone"
                     android:paddingStart="18dp"
-                    android:paddingEnd="48dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="0dp"
+                    android:paddingBottom="0dp"
+                    android:maxLines="1"
                     android:singleLine="true"
                     android:textColor="#FFFFFF"
                     android:textColorHint="#78849A"
@@ -197,11 +221,12 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Signup Button -->
             <FrameLayout
                 android:id="@+id/signupButtonContainer"
                 android:layout_width="0dp"
-                android:layout_height="45dp"
-                android:layout_marginTop="26dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="28dp"
                 app:layout_constraintTop_toBottomOf="@id/passwordLayout"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
@@ -231,11 +256,12 @@
 
             </FrameLayout>
 
+            <!-- Login link -->
             <LinearLayout
                 android:id="@+id/loginContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="24dp"
                 android:gravity="center"
                 android:orientation="horizontal"
                 app:layout_constraintTop_toBottomOf="@id/signupButtonContainer"
@@ -264,11 +290,12 @@
 
             </LinearLayout>
 
+            <!-- Footer -->
             <TextView
                 android:id="@+id/tvFooter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="32dp"
                 android:gravity="center"
                 android:text="LEARN SMARTER. GO FURTHER."
                 android:textColor="#536078"
