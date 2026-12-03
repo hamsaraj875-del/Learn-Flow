@@ -272,6 +272,7 @@ exports.login = async (req, res, next) => {
             delete req.session.userId;
             delete req.session.userName;
             delete req.session.userEmail;
+            delete req.session.isLoggedIn;
             return req.session.save((err) => {
                 if (err) {
                     return res.status(500).json({
