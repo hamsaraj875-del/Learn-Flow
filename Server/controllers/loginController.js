@@ -8,7 +8,7 @@ const emailjs = require("@emailjs/nodejs");
 
 // internal modules
 
-const database = require("../models/database");
+const users = require("../models/users");
 const OTP_DURATION = 5 * 60 * 1000;
 
 // Checking user login
@@ -77,7 +77,7 @@ exports.signUp = [
         }
         try {
             const { name, email, password } = req.body;
-            const user = await database.findOne({ email: email });
+            const user = await users.findOne({ email: email });
             if (user) {
                 return res.status(409).json({
                     success: false,
@@ -156,7 +156,7 @@ exports.otp = async (req, res, next) => {
     const { name, email, password: passCode } = req.session.userDetails;
     try {
         const password = await bcrypt.hash(passCode, 10);
-        const details = new database({
+        const details = new users({
             name,
             email,
             password
@@ -267,7 +267,7 @@ exports.login = async (req, res, next) => {
                 message: "Email and password are required"
             });
         }
-        const user = await database.findOne({ email: email });
+        const user = await users.findOne({ email: email });
         if (!user || !(await bcrypt.compare(password, user.password))) {
             delete req.session.userId;
             delete req.session.userName;
@@ -338,7 +338,7 @@ exports.changeName = async (req, res, next) => {
                 mes: "Unauthorised user access"
             });
         }
-        const response = await database.findOneAndUpdate({ _id: req.session.userId }, { $set: { name: data.change } },{ returnDocument: "after" } );
+        const response = await users.findOneAndUpdate({ _id: req.session.userId }, { $set: { name: data.change } },{ returnDocument: "after" } );
         if (response) {
             console.log("Name successfully updated");
             return res.status(200).json({
@@ -387,7 +387,7 @@ exports.changePassword = async (req, res, next) => {
                 message: "Password must contain uppercase, lowercase, number and special character"
             });
         }
-        const user = await database.findById(req.session.userId);
+        const user = await users.findById(req.session.userId);
         if (!user) {
             return res.status(404).json({
                 success: false,

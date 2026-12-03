@@ -5,7 +5,7 @@ const supabase = require("../services/supabase");
 //internal modules
 
 const messages = require("../models/messages");
-const database = require("../models/database");
+const users = require("../models/users");
 const conversation = require("../models/conversation");
 const studySession = require("../models/studySession");
 const mcqTest = require("../models/mcqTest");
@@ -126,7 +126,7 @@ exports.userAnalysis = async (req, res, next) => {
 exports.createNewChat=async(req,res,next)=>{
     const data = req.body;
     try{
-        const user = await database.findById(data.userId);
+        const user = await users.findById(data.userId);
         if(user){
             const lastChat = await conversation.findOne({userId:user._id}).sort({_id:-1});
             if (lastChat) {
@@ -219,7 +219,7 @@ exports.lastMessageHistory = async(req,res,next)=>{
 exports.history = async(req,res,next)=>{
     const data = req.body;
     try{
-        const user = await database.findById(data.userId);
+        const user = await users.findById(data.userId);
         if(!user){
             return res.status(200).json({
                 success:false,
@@ -289,7 +289,7 @@ exports.createSession = async(req,res,next)=>{
     console.log("=== create session ===");
     const data = req.body;
     try{
-        const user = await database.findById(data.userId);
+        const user = await users.findById(data.userId);
         if(!user || data.userId != req.session.userId){
             console.log(user);
             return res.status(500).json({
@@ -318,7 +318,7 @@ exports.sessionList = async(req,res,next)=>{
     console.log("=== session list ===");
     const data = req.body;
     try{
-        const user = await database.findById(data.userId);
+        const user = await users.findById(data.userId);
         if(!user && data.userId!=req.session.userId){
             return res.status(500).json({
                 success:false,
@@ -343,7 +343,7 @@ exports.sessionUpdate = async (req, res, next) => {
     console.log("=== session update ====");
     const data = req.body;
     try {
-        const user = await database.findById(data.userId);
+        const user = await users.findById(data.userId);
         if (!user || data.userId != req.session.userId) {
             return res.status(401).json({
                 success: false,
