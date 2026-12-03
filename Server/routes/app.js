@@ -5,6 +5,7 @@ const app = express();
 const mongoose = require("mongoose");
 const multer = require("multer");
 const session = require("express-session");
+const loginRouter = require("./loginRouter")
 const MongoStore = require("connect-mongo").default;
 const { createClient } = require("@supabase/supabase-js");
 const crypto = require("crypto");
@@ -14,8 +15,6 @@ const supabase = require("../services/supabase");
 //internal modules
 
 const controller  = require("../controllers/controller");
-const loginRouter = require("./loginRouter");
-const testRouter = require("./testRouter");
 const aiResponseController = require("../controllers/aiResponseController");
 const testController = require("../controllers/testController");
 const PORT = process.env.PORT || 3000;
@@ -108,10 +107,16 @@ require("dotenv").config();
 //routers
 
 app.use("/user",loginRouter);
-app.use("/test",testRouter);
+
 
 //main routes handling
 
+app.post("/test/mcq",testController.createMcqTest);
+app.post("/test/question",testController.createWrittenTest);
+app.post("/test/question/result",testController.questionTestResult);
+app.post("/test/written/document",upload.single("pdf"),testController.createWrittenDocumentTest);
+app.post("/test/mcq/result",testController.testResultUpdate);
+app.post("/test/mcq/document",upload.single("pdf"),testController.createMcqDocumentTest);
 app.post("/chat",aiResponseController.openAiResult);
 app.post("/userAnalysis",controller.userAnalysis);
 app.post("/document",generateDocumentId,upload.single("pdf"),uploadToSupabase,aiResponseController.documentOpenAiResult);
