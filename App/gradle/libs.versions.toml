@@ -1,5 +1,6 @@
 [versions]
 agp = "9.4.1"
+sqlite = "2.7.1"
 ksp = "2.3.4"
 coreKtx = "1.10.1"
 junit = "4.13.2"
@@ -14,8 +15,10 @@ navigationUiKtx = "2.6.0"
 room3Common = "3.0.3"
 room3Runtime = "3.0.3"
 identity = "202411.1"
+sqliteBundled = "2.7.1"
 
 [libraries]
+androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "sqlite" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3Runtime" }
@@ -30,6 +33,7 @@ androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation
 androidx-room3-common = { group = "androidx.room3", name = "room3-common", version.ref = "room3Common" }
 androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3Runtime" }
 identity = { group = "com.android.identity", name = "identity", version.ref = "identity" }
+androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqliteBundled" }
 
 [plugins]
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

@@ -36,6 +36,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.sqlite.bundled)
+    implementation(libs.androidx.sqlite.framework)
     implementation("com.atlassian.commonmark:commonmark-ext-gfm-tables:0.13.0")
     implementation("com.atlassian.commonmark:commonmark-ext-gfm-strikethrough:0.13.0")
     implementation("com.atlassian.commonmark:commonmark-ext-autolink:0.13.0")

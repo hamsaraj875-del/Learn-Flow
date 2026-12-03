@@ -341,6 +341,7 @@ exports.changeName = async (req, res, next) => {
         const response = await users.findOneAndUpdate({ _id: req.session.userId }, { $set: { name: data.change } },{ returnDocument: "after" } );
         if (response) {
             console.log("Name successfully updated");
+            req.session.userName = data.change;
             return res.status(200).json({
                 success: true,
                 mes: "Updated successfully"

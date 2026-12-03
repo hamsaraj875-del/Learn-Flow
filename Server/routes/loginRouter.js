@@ -1,6 +1,5 @@
 //external modules
 const express = require("express");
-const database =require("../models/database");
 
 //internal modules
 

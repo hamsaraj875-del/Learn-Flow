@@ -1,4 +1,3 @@
-
 package com.example.learnflow.documents
 
 import android.view.LayoutInflater
@@ -7,6 +6,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.learnflow.R
 import java.text.DateFormat
@@ -15,15 +16,13 @@ import java.util.Locale
 
 class DocumentAdapter(
     private val onOpen: (DocumentEntity) -> Unit,
+    private val onMove: (DocumentEntity) -> Unit,
     private val onDelete: (DocumentEntity) -> Unit
-) : RecyclerView.Adapter<DocumentAdapter.Holder>() {
+) : ListAdapter<DocumentEntity, DocumentAdapter.Holder>(Diff) {
 
-    private val items = mutableListOf<DocumentEntity>()
-
-    fun submitList(list: List<DocumentEntity>) {
-        items.clear()
-        items.addAll(list)
-        notifyDataSetChanged()
+    private object Diff : DiffUtil.ItemCallback<DocumentEntity>() {
+        override fun areItemsTheSame(a: DocumentEntity, b: DocumentEntity) = a.id == b.id
+        override fun areContentsTheSame(a: DocumentEntity, b: DocumentEntity) = a == b
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
@@ -34,24 +33,15 @@ class DocumentAdapter(
     }
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
-        holder.bind(items[position])
+        holder.bind(getItem(position))
     }
-
-    override fun getItemCount(): Int = items.size
 
     inner class Holder(view: View) : RecyclerView.ViewHolder(view) {
 
-        private val name: TextView =
-            view.findViewById<TextView>(R.id.tvDocumentName)
-
-        private val details: TextView =
-            view.findViewById<TextView>(R.id.tvDocumentDetails)
-
-        private val size: TextView =
-            view.findViewById<TextView>(R.id.tvDocumentSize)
-
-        private val menu: ImageView =
-            view.findViewById<ImageView>(R.id.ivDocumentMenu)
+        private val name: TextView = view.findViewById(R.id.tvDocumentName)
+        private val details: TextView = view.findViewById(R.id.tvDocumentDetails)
+        private val size: TextView = view.findViewById(R.id.tvDocumentSize)
+        private val menu: ImageView = view.findViewById(R.id.ivDocumentMenu)
 
         fun bind(item: DocumentEntity) {
 
@@ -60,7 +50,8 @@ class DocumentAdapter(
             val source = when (item.source) {
                 DocumentStorageManager.CHAT -> "Chat"
                 DocumentStorageManager.TEST -> "Test"
-                else -> "Added manually"
+                DocumentStorageManager.MANUAL -> "Added manually"
+                else -> "Other"
             }
 
             val date = DateFormat
@@ -80,6 +71,11 @@ class DocumentAdapter(
 
                 popupMenu.menu.add("Open").setOnMenuItemClickListener {
                     onOpen(item)
+                    true
+                }
+
+                popupMenu.menu.add("Move to folder").setOnMenuItemClickListener {
+                    onMove(item)
                     true
                 }
 

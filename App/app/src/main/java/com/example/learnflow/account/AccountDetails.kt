@@ -51,6 +51,7 @@ class AccountDetails : AppCompatActivity() {
         val btnUpdateProfile = findViewById<Button>(R.id.btnUpdateProfile)
         val btnUpdatePassword = findViewById<Button>(R.id.btnUpdatePassword)
         val rowLogout = findViewById<LinearLayout>(R.id.rowLogout);
+        val layoutProfileLoader = findViewById<View>(R.id.layoutProfileLoader)
 
 
         btnBack.setOnClickListener{
@@ -83,6 +84,7 @@ class AccountDetails : AppCompatActivity() {
                 .setPositiveButton("Logout") { dialog, _ ->
 
                     lifecycleScope.launch{
+                        layoutProfileLoader.visibility = View.VISIBLE
                         try{
                             var response = accountRepository.logout(Request(userId));
 
@@ -97,6 +99,8 @@ class AccountDetails : AppCompatActivity() {
                             }
                         }catch(e:Exception){
                             Toast.makeText(this@AccountDetails,"Server error please try again",Toast.LENGTH_SHORT).show();
+                        } finally {
+                            layoutProfileLoader.visibility = View.GONE
                         }
                     }
                     dialog.dismiss()
@@ -115,6 +119,7 @@ class AccountDetails : AppCompatActivity() {
                 etEditName.error = "Enter your name"
             } else {
                 lifecycleScope.launch{
+                    layoutProfileLoader.visibility = View.VISIBLE
                     try{
                         var response = accountRepository.changeName(EditProfile(userId,newName));
 
@@ -124,6 +129,8 @@ class AccountDetails : AppCompatActivity() {
                         }
                     }catch(e:Exception){
                         Toast.makeText(this@AccountDetails,"Server is not responding please try again later",Toast.LENGTH_SHORT).show();
+                    } finally {
+                        layoutProfileLoader.visibility = View.GONE
                     }
 
                 }
@@ -169,6 +176,7 @@ class AccountDetails : AppCompatActivity() {
 
                 else -> {
                     lifecycleScope.launch{
+                        layoutProfileLoader.visibility = View.VISIBLE
                         try{
                             var response = accountRepository.changeName(EditProfile(userId,newPassword.toString()));
                             if(response.success){
@@ -178,6 +186,8 @@ class AccountDetails : AppCompatActivity() {
                             }
                         }catch(e:Exception){
                             Toast.makeText(this@AccountDetails,"Server is not responding please try again later",Toast.LENGTH_SHORT).show();
+                        } finally {
+                            layoutProfileLoader.visibility = View.GONE
                         }
 
                     }
