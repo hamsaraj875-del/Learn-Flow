@@ -52,7 +52,14 @@ class AccountDetails : AppCompatActivity() {
         val btnUpdatePassword = findViewById<Button>(R.id.btnUpdatePassword)
         val rowLogout = findViewById<LinearLayout>(R.id.rowLogout);
         val layoutProfileLoader = findViewById<View>(R.id.layoutProfileLoader)
+        val tvAccountName = findViewById<TextView>(R.id.tvAccountName);
+        val tvName = findViewById<TextView>(R.id.tvName);
+        val tvEmail = findViewById<TextView>(R.id.tvEmail);
 
+
+        tvAccountName.text = name;
+        tvName.text = name;
+        tvEmail.text = email;
 
         btnBack.setOnClickListener{
             finish();

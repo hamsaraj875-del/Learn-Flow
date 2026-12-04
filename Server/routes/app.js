@@ -16,6 +16,7 @@ const supabase = require("../services/supabase");
 
 const controller  = require("../controllers/controller");
 const aiResponseController = require("../controllers/aiResponseController");
+const appUpdateController = require("../controllers/appUpdateController");
 const testController = require("../controllers/testController");
 const PORT = process.env.PORT || 3000;
 const db = process.env.DB
@@ -128,6 +129,8 @@ app.post("/last/conversation/messages",controller.history);
 app.post("/createSession",controller.createSession);
 app.post("/sessionList",controller.sessionList);
 
+
+app.post("/app/update",appUpdateController.update);
 
 
 mongoose.connect(db).then(()=>{
