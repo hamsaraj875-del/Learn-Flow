@@ -19,6 +19,7 @@ exports.update = async (req, res, next) => {
         }
         const latestRelease = await appUpdate.findOne().sort({ versionCode: -1 });
         if (!latestRelease) {
+            console.log("no updates");
             return res.status(404).json({
                 success: false,
                 message: "No published release found"
@@ -26,12 +27,14 @@ exports.update = async (req, res, next) => {
         }
         const updateAvailable =latestRelease.versionCode > installedVersionCode;
         if (!updateAvailable) {
+            console.log("no updates");
             return res.status(200).json({
                 success: true,
                 updateAvailable: false,
                 message: "Application is up to date"
             });
         }
+        console.log("update found");
         return res.status(200).json({
             success: true,
             updateAvailable: true,

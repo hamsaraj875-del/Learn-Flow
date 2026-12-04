@@ -21,6 +21,7 @@ import com.example.learnflow.data.model.Request
 import com.example.learnflow.data.remote.RetrofitClient
 import com.example.learnflow.data.repository.AccoundRepository
 import com.example.learnflow.signup.Login
+import com.example.learnflow.update.AppUpdater
 import kotlinx.coroutines.launch
 
 class AccountDetails : AppCompatActivity() {
@@ -31,7 +32,6 @@ class AccountDetails : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_account_details)
-
         window.statusBarColor = android.graphics.Color.rgb(8, 11, 20)
         window.navigationBarColor = android.graphics.Color.rgb(8, 11, 20)
 

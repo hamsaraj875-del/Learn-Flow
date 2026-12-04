@@ -31,6 +31,7 @@ import com.example.learnflow.data.model.Session
 import com.example.learnflow.data.remote.RetrofitClient
 import com.example.learnflow.data.repository.LoginRepository
 import com.example.learnflow.data.repository.SessionRepository
+import com.example.learnflow.update.AppUpdater
 import com.github.mikephil.charting.charts.LineChart
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.Entry
@@ -78,8 +79,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-
+        setContentView(R.layout.activity_main);
+        AppUpdater.check(this)
+        Toast.makeText(this@MainActivity,"calling updation",Toast.LENGTH_SHORT).show();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
