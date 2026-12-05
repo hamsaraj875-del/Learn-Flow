@@ -1,0 +1,21 @@
+LearnFlow Promo Page — 3D Icon Attribution
+==========================================
+
+All 11 3D icons in app/src/main/res/drawable-nodpi/promo_ic_3d_*.png are from:
+Collection: Icons8 3D Fluency
+License: Free for personal and commercial use with link attribution (https://icons8.com/license)
+Credit text: Icons by Icons8 (https://icons8.com)
+
+Icon Mapping & Source URLs:
+1. promo_ic_3d_brain.png   -> https://img.icons8.com/3d-fluency/256/brain.png
+   (https://icons8.com/icon/set/artificial-intelligence/3d-fluency)
+2. promo_ic_3d_chip.png    -> https://img.icons8.com/3d-fluency/256/processor.png
+3. promo_ic_3d_robot.png   -> https://img.icons8.com/3d-fluency/256/robot.png
+4. promo_ic_3d_atom.png    -> https://img.icons8.com/3d-fluency/256/physics.png
+5. promo_ic_3d_search.png  -> https://img.icons8.com/3d-fluency/256/search.png
+6. promo_ic_3d_shield.png  -> https://img.icons8.com/3d-fluency/256/shield.png
+7. promo_ic_3d_teacher.png -> https://img.icons8.com/3d-fluency/256/graduation-cap.png
+8. promo_ic_3d_rocket.png  -> https://img.icons8.com/3d-fluency/256/rocket.png
+9. promo_ic_3d_bulb.png    -> https://img.icons8.com/3d-fluency/256/idea.png
+10. promo_ic_3d_chat.png   -> https://img.icons8.com/3d-fluency/256/chat.png
+11. promo_ic_3d_book.png   -> https://img.icons8.com/3d-fluency/256/book.png

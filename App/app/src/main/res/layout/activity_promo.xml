@@ -7,6 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     tools:context=".signup.Promo">
 
     <com.example.learnflow.signup.OrbitView
@@ -21,12 +23,11 @@
 
         <ImageView
             android:id="@+id/logo"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
             android:layout_gravity="center"
-            android:background="@drawable/bg_logo"
-            android:padding="20dp"
-            android:src="@drawable/ic_bolt"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/icon"
             android:contentDescription="@null" />
     </com.example.learnflow.signup.OrbitView>
 
@@ -35,26 +36,29 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:background="@drawable/bg_chip"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
+        android:background="@drawable/promo_bg_chip"
+        android:letterSpacing="0.03"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
         android:text="AI Learning"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp"
+        android:textColor="#F5F5F7"
+        android:textSize="14sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/tvTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <TextView
+    <com.example.learnflow.signup.PromoTitleView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="28dp"
         android:gravity="center"
+        android:lineSpacingExtra="4dp"
         android:text="Learn Anything,\nAnytime, Anywhere"
         android:textColor="#FFFFFF"
         android:textSize="28sp"
@@ -63,19 +67,19 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <androidx.appcompat.widget.AppCompatButton
+    <com.example.learnflow.signup.ShimmerButton
         android:id="@+id/btnGetStarted"
         android:layout_width="0dp"
-        android:layout_height="60dp"
+        android:layout_height="58dp"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
-        android:background="@drawable/button"
+        android:background="@drawable/promo_bg_button"
         android:stateListAnimator="@null"
         android:text="Get Started"
         android:textAllCaps="false"
         android:textColor="#000000"
-        android:textSize="18sp"
+        android:textSize="17sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
