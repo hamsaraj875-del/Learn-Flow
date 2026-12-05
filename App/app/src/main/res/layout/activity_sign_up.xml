@@ -194,6 +194,7 @@
                 app:hintEnabled="false"
                 app:endIconMode="password_toggle"
                 app:endIconTint="#A8F0CE"
+                app:errorIconDrawable="@null"
                 app:layout_constraintTop_toBottomOf="@id/tvPasswordLabel"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">

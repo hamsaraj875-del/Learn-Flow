@@ -52,52 +52,86 @@ class SignUp : AppCompatActivity() {
         }
 
 
+
         btnSignUp.setOnClickListener {
             val name = editName.text.toString().trim()
             val email = editEmail.text.toString().trim()
-            val password = editPassword.text.toString();
+            val password = editPassword.text.toString()
 
-            if (name.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(
-                    this@SignUp,
-                    "Fields cannot be empty",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else {
-                btnSignUp.text = ""
-                signupLoader.visibility = View.VISIBLE
-                btnSignUp.isEnabled = false
-                lifecycleScope.launch {
-                    try {
-                        val response = LoginRepository.signUp(
-                            SignUpRequest(name, email, password)
-                        )
-                        if (response.success) {
-                            val intent = Intent(this@SignUp, Otp::class.java)
-                            intent.putExtra("email", email)
-                            startActivity(intent)
-                            finish();
-                        } else {
+            when {
+                name.isEmpty() -> {
+                    editName.error = "Enter your name"
+                }
+
+                email.isEmpty() -> {
+                    editEmail.error = "Enter your email"
+                }
+
+                password.isEmpty() -> {
+                    editPassword.error = "Enter your password"
+                }
+
+                password.length < 8 -> {
+                    editPassword.error = "Minimum 8 characters required"
+                }
+
+                !password.any { it.isUpperCase() } -> {
+                    editPassword.error = "At least one uppercase letter required"
+                }
+
+                !password.any { it.isLowerCase() } -> {
+                    editPassword.error = "At least one lowercase letter required"
+                }
+
+                !password.any { it.isDigit() } -> {
+                    editPassword.error = "At least one number required"
+                }
+
+                !password.any { !it.isLetterOrDigit() } -> {
+                    editPassword.error = "At least one special character required"
+                }
+
+                else -> {
+                    btnSignUp.text = ""
+                    signupLoader.visibility = View.VISIBLE
+                    btnSignUp.isEnabled = false
+
+                    lifecycleScope.launch {
+                        try {
+                            val response = LoginRepository.signUp(
+                                SignUpRequest(name, email, password)
+                            )
+
+                            if (response.success) {
+                                val intent = Intent(this@SignUp, Otp::class.java)
+                                intent.putExtra("email", email)
+                                startActivity(intent)
+                                finish()
+                            } else {
+                                Toast.makeText(
+                                    this@SignUp,
+                                    "Signup failed. Please try again.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+
+                        } catch (e: Exception) {
                             Toast.makeText(
                                 this@SignUp,
-                                "Signup failed. Please try again.",
-                                Toast.LENGTH_SHORT
+                                "Error: ${e.message}",
+                                Toast.LENGTH_LONG
                             ).show()
+
+                        } finally {
+                            signupLoader.visibility = View.GONE
+                            btnSignUp.text = "Create Account  →"
+                            btnSignUp.isEnabled = true
                         }
-                    } catch (e: Exception) {
-                        Toast.makeText(
-                            this@SignUp,
-                            "Error: ${e.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    } finally {
-                        signupLoader.visibility = View.GONE
-                        btnSignUp.text = "Create Account  →"
-                        btnSignUp.isEnabled = true
                     }
                 }
             }
         }
+
 
 
     }

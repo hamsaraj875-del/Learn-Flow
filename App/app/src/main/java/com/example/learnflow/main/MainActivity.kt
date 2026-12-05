@@ -80,15 +80,14 @@ class MainActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_main);
+        Toast.makeText(this@MainActivity,"Welcome Back!",Toast.LENGTH_SHORT).show();
         AppUpdater.check(this)
-        Toast.makeText(this@MainActivity,"calling updation",Toast.LENGTH_SHORT).show();
+        Toast.makeText(this@MainActivity,"Checking for updates",Toast.LENGTH_SHORT).show();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-
         loaderContainer = findViewById(R.id.loaderContainer)
         btn = findViewById(R.id.navAI)
         greeting = findViewById(R.id.txtGreeting);
